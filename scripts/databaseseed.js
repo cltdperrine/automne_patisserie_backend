@@ -197,7 +197,10 @@ const categories = [
 
 const SEED_USER_EMAIL = "seed@automne.test";
 const ADMIN_EMAIL = "admin@automne.fr";
-const ADMIN_PASSWORD = "Admin1234!";
+const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD;
+if (!ADMIN_PASSWORD) {
+  throw new Error("SEED_ADMIN_PASSWORD manquant dans le .env");
+}
 
 const orderDefs = [
   {
@@ -349,7 +352,7 @@ seed()
       console.log(
         `Database seeded: ${categoryCount} categories, ${productCount} products, ${imageCount} images, ${orderCount} orders, ${orderItemCount} order items`,
       );
-      console.log(`Admin account: ${adminEmail} / ${adminPassword}`);
+      console.log(`Admin account: ${adminEmail}`);
     },
   )
   .catch((error) => {
